@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0c12;
+  --color-primary: #6366f1;
+  --color-accent: #10b981;
+  --color-text-primary: #f8fafc;
+  --color-muted-text: #94a3b8;
+
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", ui-sans-serif, system-ui;
+  --font-mono: var(--font-mono), "Space Grotesk", monospace;
+}
+
+:root {
+  --background: #05070a;
+  --foreground: #f8fafc;
+  --primary: #6366f1;
+  --accent: #10b981;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--primary);
+    transform-origin: 0%;
+    z-index: 100;
+  }
+
+  .glass-card {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .hud-text {
+    font-size: clamp(2.5rem, 10vw, 6rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+  }
+}
