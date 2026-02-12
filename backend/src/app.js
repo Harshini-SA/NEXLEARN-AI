@@ -20,7 +20,9 @@ const authRoutes = require('./routes/authRoutes');
 const tutorRoutes = require('./routes/tutorRoutes');
 const onboardingRoutes = require('./routes/onboardingRoutes');
 
+// Standard API routes
 app.use('/api/auth', authRoutes);
+app.use('/api/v1/auth', authRoutes); // Compatibility with stashed version
 app.use('/api/tutors', tutorRoutes);
 app.use('/api/onboarding', onboardingRoutes);
 
@@ -47,8 +49,9 @@ app.get('/health', (req, res) => {
 
 // Basic error handler
 app.use((err, req, res, next) => {
-  console.error(err.stack);
-  res.status(500).json({ error: 'Internal Server Error' });
+  console.error('ERROR HANDLER:', err.message);
+  console.error('ERROR STACK:', err.stack);
+  res.status(500).json({ error: 'Internal Server Error', message: err.message });
 });
 
 module.exports = app;
