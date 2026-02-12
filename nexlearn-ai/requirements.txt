@@ -1,0 +1,4 @@
+crewai
+langchain-ollama
+fastapi
+uvicorn[standard]

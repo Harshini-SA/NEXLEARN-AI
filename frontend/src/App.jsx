@@ -1,35 +1,79 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react';
+import './App.css';
+import Dashboard from './components/Dashboard';
+import Login from './components/Login';
+import Signup from './components/Signup';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [user, setUser] = useState(null);
+  const [view, setView] = useState('login'); // 'login', 'signup', 'dashboard'
+  const [initializing, setInitializing] = useState(true);
+
+  useEffect(() => {
+    const savedUser = localStorage.getItem('user');
+    const token = localStorage.getItem('token');
+
+    if (savedUser && token) {
+      setUser(JSON.parse(savedUser));
+      setView('dashboard');
+    }
+    setInitializing(false);
+  }, []);
+
+  const handleAuthSuccess = (userData) => {
+    setUser(userData);
+    setView('dashboard');
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setUser(null);
+    setView('login');
+  };
+
+  if (initializing) {
+    return <div className="loading-screen">Loading NEXLEARN...</div>;
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="app-root">
+      {view === 'login' && (
+        <Login
+          onLogin={handleAuthSuccess}
+          onSwitchToSignup={() => setView('signup')}
+        />
+      )}
+
+      {view === 'signup' && (
+        <Signup
+          onSignup={handleAuthSuccess}
+          onSwitchToLogin={() => setView('login')}
+        />
+      )}
+
+      {view === 'dashboard' && (
+        <Dashboard onLogout={handleLogout} />
+      )}
+
+      <style>{`
+        .app-root {
+          width: 100vw;
+          min-height: 100vh;
+        }
+        .loading-screen {
+          height: 100vh;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          background: #04070b;
+          color: #fff;
+          font-weight: 600;
+          letter-spacing: 0.1em;
+        }
+      `}</style>
+    </div>
+  );
 }
 
-export default App
+export default App;

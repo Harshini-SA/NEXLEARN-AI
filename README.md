@@ -4,40 +4,70 @@ NEXLEARN is an intelligent peer-to-peer learning platform that matches students 
 
 ## Monorepo Structure
 
-- `backend/` - Node.js + Express API
-- `frontend/` - React + Vite SPA
-- `recommendation/` - Python + Flask microservice (In Progress)
-- `infra/` - Deployment and infrastructure configurations
-- `Project Plan/` - PRD, Design, Tech Stack, and TODO documents
+- `nexlearn-landing/` — Next.js frontend (runs on **localhost:3000**)
+- `backend/` — Node.js + Express API (runs on **localhost:5000**)
+- `nexlearn-ai/` — Agentic AI layer (CrewAI + Ollama)
+- `frontend/` — Legacy React + Vite SPA (deprecated)
+- `recommendation/` — Python + Flask microservice (In Progress)
+- `Project Plan/` — PRD, Design, Tech Stack, and TODO documents
 
 ## Getting Started
 
 ### Prerequisites
 
 - [Node.js](https://nodejs.org/) (v20+ recommended)
-- [Docker](https://www.docker.com/) & [Docker Compose](https://docs.docker.com/compose/)
-- [Python](https://www.python.org/) (v3.11+ recommended) - *Required for recommendation engine*
+- [Python](https://www.python.org/) (v3.11+ recommended) — *Required for AI agents and recommendation engine*
 
-### Development Setup
+### Running the App on localhost:3000
 
 1. **Clone the repository**
-2. **Install Backend Dependencies**
+   ```bash
+   git clone https://github.com/Harshini-SA/NEXLEARN.git
+   cd NEXLEARN
+   ```
+
+2. **Install frontend dependencies**
+   ```bash
+   cd nexlearn-landing
+   npm install
+   ```
+
+3. **Start the frontend dev server**
+   ```bash
+   npm run dev
+   ```
+   The app will be available at **http://localhost:3000**
+
+### Running the Backend (localhost:5000)
+
+1. **Install backend dependencies**
    ```bash
    cd backend
    npm install
    ```
-3. **Install Frontend Dependencies**
-   ```bash
-   cd frontend
-   npm install
-   ```
-4. **Environment Configuration**
-   - Copy `.env.example` to `.env` in the `backend` folder and configure variables.
 
-5. **Run with Docker (Recommended for full stack)**
+2. **Environment Configuration**
+   - Create a `.env` file in the `backend/` folder with:
+     ```
+     MONGO_URI=<your-mongodb-connection-string>
+     JWT_SECRET=<your-jwt-secret>
+     PORT=5000
+     ```
+
+3. **Start the backend server**
    ```bash
-   docker-compose up --build
+   node src/server.js
    ```
+   The API will be available at **http://localhost:5000**
+
+### Running Both Together
+
+Open two terminals and run:
+
+| Terminal | Directory           | Command           | URL                  |
+|----------|---------------------|--------------------|----------------------|
+| 1        | `nexlearn-landing/` | `npm run dev`      | http://localhost:3000 |
+| 2        | `backend/`          | `node src/server.js`  | http://localhost:5000 |
 
 ## Tech Stack
 
