@@ -52,10 +52,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             });
             const data = await res.json();
             if (res.ok && data.token) {
+                const userData = data.data?.user || data.user;
                 setToken(data.token);
-                setUser(data.user);
+                setUser(userData);
                 localStorage.setItem("token", data.token);
-                localStorage.setItem("user", JSON.stringify(data.user));
+                localStorage.setItem("user", JSON.stringify(userData));
                 return { success: true };
             }
             return { success: false, message: data.message || "Login failed" };
@@ -73,10 +74,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             });
             const data = await res.json();
             if (res.ok && data.token) {
+                const userData = data.data?.user || data.user;
                 setToken(data.token);
-                setUser(data.user);
+                setUser(userData);
                 localStorage.setItem("token", data.token);
-                localStorage.setItem("user", JSON.stringify(data.user));
+                localStorage.setItem("user", JSON.stringify(userData));
                 return { success: true };
             }
             return { success: false, message: data.message || "Signup failed" };
